@@ -1,0 +1,47 @@
+
+.flex-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.model {
+    width: 100%;
+    height: 100%;
+}
+
+.model-wrapper {
+    position: relative;
+    width: 80%;
+    height: 100vh;
+    border: 2px solid #1280a52f;
+    border-radius: 200px;
+}
+
+.popup {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: rgba(0, 0, 0, 0.8);
+    color: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    z-index: 1000;
+    max-width: 80%;
+    text-align: center;
+}
+
+.popup-btn{
+    background-color: rgb(211, 7, 11);
+    transition: 1ms ease-in-out;
+}
+
+.popup-btn:hover{
+    background-color: rgb(168, 21, 21);
+}
+
+.description{
+    font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}

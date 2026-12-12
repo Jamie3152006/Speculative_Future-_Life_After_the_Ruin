@@ -1,0 +1,17 @@
+import "./About.css";
+import { Link } from "react-router";
+
+function About() {
+  return (
+    <>
+      <nav className="navbar">
+        <h1>Speculative Project</h1>
+        <div className="nav-links">
+          <Link to="/homepage">HOMEPAGE</Link>
+          <Link to="/illustrations">ILLUSTRATIONS</Link>
+        </div>
+      </nav>
+    </>
+  );
+}
+export default About;

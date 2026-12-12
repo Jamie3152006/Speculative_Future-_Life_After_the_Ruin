@@ -1,0 +1,54 @@
+@font-face {
+  font-family: 'Hehku' ;
+  src: url(./assets/fonts/Hehku.ttf) format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Codec';
+  src: url(./assets/fonts/codec.warm-trial-regular.ttf);
+  font-weight: normal;
+  font-style: normal;
+}
+
+body{
+  background-color: rgb(44, 83, 94);
+}
+
+h1, h2, h3{
+  font-family: 'Hehku';
+}
+
+p, a{
+  font-family: 'Codec';
+}
+
+.navbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 20px 2%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 20;
+  font-size: 8px;
+  letter-spacing: 4px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 30px;
+  font-size: 12px;
+}
+
+.nav-links a {
+  color: #91b8b8;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover {
+  color: #e76d43;
+}
