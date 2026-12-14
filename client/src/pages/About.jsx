@@ -87,8 +87,8 @@ function About() {
             all to be skilled craftsmen.
             <img
               src="/drawings/fish_eye.PNG"
-              alt=""
-              className="environment-drawing"
+              alt="drawing of a fish eye with many bright colors"
+              className="fish-eye"
             />
             It is meant to represent a sense of being, of improvisation, of
             personalness that looks different from generation to generation. The
