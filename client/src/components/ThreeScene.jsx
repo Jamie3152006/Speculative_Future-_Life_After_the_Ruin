@@ -135,11 +135,14 @@ export default function ThreeScene({
       const pinHits = raycaster.intersectObjects(hotspotsMeshes);
       if (pinHits.length > 0) {
         const box = mount.parentElement.getBoundingClientRect();
-        console.log("hit", pinHits[0].object.userData.name, event.clientX - box.left, event.clientY - box.top);
+        const x = event.clientX - box.left;
+        const y = event.clientY - box.top;
         setSelectedSpot({
           ...pinHits[0].object.userData,
-          x: event.clientX - box.left,
-          y: event.clientY - box.top,
+          x,
+          y,
+          flipX: x > box.width / 2,
+          flipY: y > box.height / 2,
         });
         return;
       }
@@ -216,7 +219,7 @@ export default function ThreeScene({
       <div className="model-wrapper">
         <div ref={mountRef} className="model" />
         {selectedSpot && (
-          <div className="popup" style = {{left: selectedSpot.x, top: selectedSpot.y}}>
+          <div className="popup" style = {{left: selectedSpot.x, top: selectedSpot.y, transform: `translate(${selectedSpot.flipX ? "-100%" : "0"}, ${selectedSpot.flipY ? "-100%" : "0"})`}}>
             <button className="popup-btn" onClick={() => setSelectedSpot(null)}>
               X
             </button>

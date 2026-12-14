@@ -2,74 +2,75 @@ import * as THREE from "three";
 
 const hotspots = [
   {
-    name: "Spot1",
+    name: "A Hunter",
     position: new THREE.Vector3(0.004, 0.022, 0.008),
-    description: "spot1.",
+    description:
+      "They were swift, focused, and strong. A holder of much power and precision, rarely ever missing their target. ",
   },
   {
-    name: "Spot2",
+    name: "A Moon Lover",
     position: new THREE.Vector3(-0.009, 0.019, 0.026),
-    description: "spot2.",
+    description: "Enchanted with the moonlight, they swam to the surface every night just to catch a glimpse of its silvery glow.",
   },
   {
-    name: "Spot3",
+    name: "A Swimmer",
     position: new THREE.Vector3(-0.014, -0.04, -0.034),
-    description: "spot3.",
+    description: "They loved swimming and exploring, often with no destination in mind. They were free-spirited, going along with the pull of the water.",
   },
   {
-    name: "Spot4",
+    name: "A Pearl Harvester",
     position: new THREE.Vector3(-0.022, -0.038, -0.02),
-    description: "spot4.",
+    description: "They collected and harvested pearls from mollusks to create decoration. They had a deep love for shiny pretty things, often collecting random trinkets.",
   },
   {
-    name: "Spot5",
+    name: "A Planter",
     position: new THREE.Vector3(-0.006, -0.035, -0.027),
-    description: "spot5.",
+    description: "Careful, consistent, and quiet, all the traits they possessed. They led a quiet life finding fulfillment in caring for their many plants, day after day tending to them.",
   },
   {
-    name: "Spot6",
+    name: "A Writer",
     position: new THREE.Vector3(-0.002, -0.008, -0.02),
-    description: "spot6.",
+    description: "They were full of curiousity, a strong thirst for knowledge, but also held many opinions and thoughts of their own. Their prose was sophisticated and enlightening.",
   },
   {
-    name: "Spot7",
+    name: "A Builder",
     position: new THREE.Vector3(0.001, 0.006, -0.017),
-    description: "spot7.",
+    description: "Nimble with their body and creative with their mind, they could build just about anything. Always rushing about, moving from one project to another.",
   },
   {
-    name: "Spot8",
+    name: "A Gravedigger",
     position: new THREE.Vector3(-0.016, 0.008, -0.007),
-    description: "spot8.",
+    description: "A grim job, but one that has to be done. Despite the nature of their livelihood, they kept a positive disposition, finding contentment in the graveyard's quiet.",
   },
   {
-    name: "Spot9",
+    name: "A Sunchaser",
     position: new THREE.Vector3(-0.011, 0.03, -0.003),
-    description: "spot9.",
+    description: "They were always seeking the light, chasing the sunlight that would stream in through the surface of the water. They would go to the surface a lot, enjoying the air above.",
   },
   {
-    name: "Spot10",
+    name: "A Watcher",
     position: new THREE.Vector3(-0.021, -0.012, -0.005),
-    description: "spot10.",
+    description: "Observant and steadfast they were. Not always a strong presence, but they were good at watching and catching every minute detail.",
   },
   {
-    name: "Spot11",
+    name: "A Herbalist",
     position: new THREE.Vector3(0.028, -0.008, -0.024),
-    description: "spot11.",
+    description: "A collector of a variety of different plants, mashing and mixing them. They were always experimenting and researching new supplements.",
   },
   {
-    name: "Spot12",
+    name: "A Craftsman",
     position: new THREE.Vector3(-0.015, -0.006, 0.018),
-    description: "spot12.",
+    description: "A maker of beatiful things. Whatever they thought of, they could make into fruition, their vision unparalleled.",
   },
   {
-    name: "Spot13",
+    name: "A Gardner",
     position: new THREE.Vector3(0.002, -0.026, 0.013),
-    description: "spot13.",
+    description: "A lover of plants, always eager to learn about new species. They would collect one after the other, slowly growing their garden where they found peace.",
   },
   {
-    name: "Spot14",
+    name: "An Explorer",
     position: new THREE.Vector3(0.02, -0.002, 0.003),
-    description: "spot14.",
+    description: "An adventurous spirit. They could not be bound, longing to go, anywhere and everywhere, to see the vastness of the world.",
   },
 ];
 

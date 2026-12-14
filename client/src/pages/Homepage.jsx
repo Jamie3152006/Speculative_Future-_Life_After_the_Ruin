@@ -67,7 +67,7 @@ function Home() {
           The human race as we once knew it is gone. In the post-Homo sapiens
           world, we are now <em>fish with legs.</em> A creature that once
           existed in our early stages of evolution has now made a reappearance.
-          Through this regression we restructured ourselves to adapt once again.
+          Through this physical regression we restructured ourselves to adapt once again.
         </p>
       </section>
 

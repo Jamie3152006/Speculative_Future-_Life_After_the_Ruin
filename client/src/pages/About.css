@@ -1,0 +1,53 @@
+.main-wrapper{
+    position: relative;
+    padding-top: 10%;
+    padding-inline: 4%;
+}
+
+
+.info{
+    position: relative;
+    font-size: 35px;
+    padding-bottom: 3%;
+    text-align: justify;
+    color: rgba(110, 178, 177, 0.877);
+}
+
+
+.info-1::first-letter {
+  font-size: 250%;
+  line-height: 0;
+}
+
+.info-1::before {
+  content: "";
+  float: left;
+  margin-right: 0.5em;
+  margin-top: -0.8em;
+  width: 3.8em;
+  height: 3.8em;
+  background: url("/drawings/fish_eye.PNG") center / cover;
+}
+
+.last-info {
+  display: flow-root;
+}
+
+.environment-drawing{
+    float: right;
+    width: 3.8em;
+    height: 3.8em;
+    object-fit: cover;
+    margin-left: 0.5em;
+    margin-top: 0.15em;
+}
+
+.credits{
+    position: relative;
+    padding: 20px 2%;
+    margin-top: 4%;
+}
+
+.credits p{
+    font-size: larger;
+}

@@ -16,10 +16,10 @@ function Illustrations() {
           <div className="gallery">
               <img src="/drawings/the_end.PNG" alt="" />
               <img src="/drawings/environment.PNG" alt="" />
+              <img src="/drawings/fish_eye.PNG" alt="" />
               <img src="/drawings/yellow_fish.PNG" alt="" />
               <img src="/drawings/orange_fish.PNG" alt="" />
               <img src="/drawings/olive_fish.PNG" alt="" />
-              <img src="/drawings/orange_fish.PNG" alt="" />
               <img src="/drawings/orange_fish.PNG" alt="" />
               <img src="/drawings/orange_fish.PNG" alt="" />
               <img src="/drawings/orange_fish.PNG" alt="" />

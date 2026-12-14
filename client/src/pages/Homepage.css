@@ -1,11 +1,3 @@
-
-@font-face {
-    font-family: 'Endless-heartache';
-    src: url(../assets/fonts/Endless\ heartache.ttf) format('truetype');
-    font-weight: normal;
-    font-style: normal;
-}
-
 * {
   margin: 0;
   padding: 0;
@@ -321,6 +313,7 @@ a {
   color: #c2420f;
   letter-spacing: 0.2rem;
   text-decoration: underline;
+  text-underline-offset: 0.28em;
   cursor: pointer;
   transition: 0.3s ease;
 }

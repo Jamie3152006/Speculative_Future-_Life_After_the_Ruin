@@ -1,5 +1,5 @@
 @font-face {
-  font-family: 'Hehku' ;
+  font-family: 'Hehku';
   src: url(./assets/fonts/Hehku.ttf) format('truetype');
   font-weight: normal;
   font-style: normal;
@@ -10,6 +10,13 @@
   src: url(./assets/fonts/codec.warm-trial-regular.ttf);
   font-weight: normal;
   font-style: normal;
+}
+
+@font-face {
+    font-family: 'Endless-heartache';
+    src: url(./assets/fonts/Endless\ heartache.ttf) format('truetype');
+    font-weight: normal;
+    font-style: normal;
 }
 
 body{
