@@ -3,7 +3,7 @@ import Homepage from "./pages/Homepage";
 import Intro from "./components/Intro";
 import About from "./pages/About"
 import Illustrations from "./pages/Illustrations";
-import { Routes, Route, Link } from "react-router";
+import { Routes, Route} from "react-router";
 
 function App() {
   return (

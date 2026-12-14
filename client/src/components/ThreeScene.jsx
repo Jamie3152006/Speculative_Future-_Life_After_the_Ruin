@@ -3,81 +3,9 @@ import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import "./ThreeScene.css";
+import hotspots from "../data/hotspots";
 
 const debug_hover = true;
-
-const hotspots = [
-  {
-    name: "Spot1",
-    position: new THREE.Vector3(0.004, 0.022, 0.008),
-    description: "spot1.",
-  },
-  {
-    name: "Spot2",
-    position: new THREE.Vector3(-0.009, 0.019, 0.026),
-    description: "spot2.",
-  },
-  {
-    name: "Spot3",
-    position: new THREE.Vector3(-0.014, -0.04, -0.034),
-    description: "spot3.",
-  },
-  {
-    name: "Spot4",
-    position: new THREE.Vector3(-0.022, -0.038, -0.02),
-    description: "spot4.",
-  },
-  {
-    name: "Spot5",
-    position: new THREE.Vector3(-0.006, -0.035, -0.027),
-    description: "spot5.",
-  },
-  {
-    name: "Spot6",
-    position: new THREE.Vector3(-0.002, -0.008, -0.02),
-    description: "spot6.",
-  },
-  {
-    name: "Spot7",
-    position: new THREE.Vector3(0.001, 0.006, -0.017),
-    description: "spot7.",
-  },
-  {
-    name: "Spot8",
-    position: new THREE.Vector3(-0.016, 0.008, -0.007),
-    description: "spot8.",
-  },
-  {
-    name: "Spot9",
-    position: new THREE.Vector3(-0.011, 0.03, -0.003),
-    description: "spot9.",
-  },
-  {
-    name: "Spot10",
-    position: new THREE.Vector3(-0.021, -0.012, -0.005),
-    description: "spot10.",
-  },
-  {
-    name: "Spot11",
-    position: new THREE.Vector3(0.028, -0.008, -0.024),
-    description: "spot11.",
-  },
-  {
-    name: "Spot12",
-    position: new THREE.Vector3(-0.015, -0.006, 0.018),
-    description: "spot12.",
-  },
-  {
-    name: "Spot13",
-    position: new THREE.Vector3(0.002, -0.026, 0.013),
-    description: "spot13.",
-  },
-  {
-    name: "Spot14",
-    position: new THREE.Vector3(0.02, -0.002, 0.003),
-    description: "spot14.",
-  },
-];
 
 export default function ThreeScene({
   modelUrl = "/model/placeholder_model.glb",
@@ -91,8 +19,6 @@ export default function ThreeScene({
 
     //Scene Setup
     const scene = new THREE.Scene();
-    // scene.background = new THREE.Color(0000);
-
     const camera = new THREE.PerspectiveCamera(
       50,
       mount.clientWidth / mount.clientHeight,
@@ -121,6 +47,7 @@ export default function ThreeScene({
     controls.zoomSpeed = 1.0;
     controls.enableDamping = true;
     controls.enablePan = false;
+
     // prevent camera from going under the model
     controls.minPolarAngle = 0;
     controls.maxPolarAngle = Math.PI / 2;
@@ -160,7 +87,6 @@ export default function ThreeScene({
 
         hotspots.forEach((spot) => {
           const pin = new THREE.Sprite(
-            // new THREE.SpriteMaterial({ color: 0xff0000, depthTest: false }),
             new THREE.SpriteMaterial({
               transparent: true,
               opacity: 0,
@@ -208,7 +134,13 @@ export default function ThreeScene({
 
       const pinHits = raycaster.intersectObjects(hotspotsMeshes);
       if (pinHits.length > 0) {
-        setSelectedSpot(pinHits[0].object.userData);
+        const box = mount.parentElement.getBoundingClientRect();
+        console.log("hit", pinHits[0].object.userData.name, event.clientX - box.left, event.clientY - box.top);
+        setSelectedSpot({
+          ...pinHits[0].object.userData,
+          x: event.clientX - box.left,
+          y: event.clientY - box.top,
+        });
         return;
       }
 
@@ -284,7 +216,7 @@ export default function ThreeScene({
       <div className="model-wrapper">
         <div ref={mountRef} className="model" />
         {selectedSpot && (
-          <div className="popup">
+          <div className="popup" style = {{left: selectedSpot.x, top: selectedSpot.y}}>
             <button className="popup-btn" onClick={() => setSelectedSpot(null)}>
               X
             </button>

@@ -1,0 +1,20 @@
+.gallery{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    padding: 12px;
+}
+
+.gallery img {
+  width: 100%;
+  aspect-ratio: 3 / 3;
+  object-fit: cover;
+  border-radius: 29px;
+  border: 2px solid #1280a57f;
+  display: block;
+}
+
+.gallery-container{
+    position: relative;
+    top: 100px;
+}

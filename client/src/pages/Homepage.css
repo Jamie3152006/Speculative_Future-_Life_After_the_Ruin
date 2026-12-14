@@ -12,10 +12,6 @@
   box-sizing: border-box;
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
 body {
   background: #080d19;
   color: #b5d2ce;
@@ -137,23 +133,17 @@ a {
     color: #e74e12;
 }
 
-.parallax {
-  --shift: 0px;
-  transform: translate3d(0, var(--shift), 0);
-  will-change: transform;
-}
-
 /* bubbles */
 
 .bubbles {
   position: absolute;
   inset: 0;
   pointer-events: none;
+  overflow: hidden;
 }
 
 .bubble {
   position: absolute;
-  bottom: -20px;
   width: 7px;
   height: 7px;
   border: 1px solid rgba(128, 199, 196, 0.65);
@@ -177,7 +167,7 @@ a {
   }
 }
 
-/* GENERAL SECTIONS */
+/* general sections */
 
 .ocean-section {
   position: relative;
@@ -196,14 +186,14 @@ a {
   font-size: clamp(65px, 10vw, 125px);
   font-weight: 500;
   line-height: 0.9;
-  color: #a5c9b6;
+  color: #8dbca3;
 }
 
 .section-copy {
   max-width: 590px;
   font-size: 19px;
   line-height: 1.8;
-  color: #a5c5bc;
+  color: #a5c1c5;
 }
 
 
@@ -216,8 +206,8 @@ a {
     display: flex;
     justify-content: center;
     padding: 30px 4%;
-    color:#c93e078d;
-    font-size: 15px;
+    color:#c93e079d;
+    font-size: 16px;
 }
 
 
@@ -236,18 +226,51 @@ a {
     rgba(100, 130, 86, 0.2),
     transparent 60%
   );
+  margin-top: -8%;
 }
 
 .new-life .section-title {
   color: #b5d28a;
 }
 
+.new-habits .section-title{
+  color: #d1e38e;
+}
+
+.text-break{
+  margin-bottom: 3%;
+}
+
 .floating-shape {
   position: absolute;
   border-radius: 50%;
-  filter: blur(35px);
   opacity: 0.3;
   pointer-events: none;
+}
+
+.fish{
+  opacity: 0.3;
+  width: 450px;
+  height: auto;
+}
+
+.fish1{
+  position: absolute;
+  top: 12%;
+  right: -10%;
+  transform: rotate(25deg);
+}
+
+.fish2{
+  position: absolute;
+  top: 55%;
+  left: -8%;
+}
+
+.fish3{
+  position: absolute;
+  top: 65%;
+  right: 3%;
 }
 
 .shape-one {
@@ -264,16 +287,18 @@ a {
   width: 250px;
   height: 250px;
   background: #9c79a9;
-  top: 15%;
+  top: 40%;
   right: -5%;
+  filter: blur(40px);
 }
 
 .shape-three {
-  width: 300px;
-  height: 180px;
+  width: 400px;
+  height: 280px;
   background: #83b85e;
-  bottom: 10%;
+  bottom: 17%;
   left: -10%;
+  filter: blur(50px);
 }
 
 
@@ -287,3 +312,20 @@ a {
 .ocean-floor .section-title {
   color: #fbfda5;
 }
+
+.illustration-link{
+  position: absolute;
+  top: 92%;
+  right: 5%;
+  font-size: 20px;
+  color: #c2420f;
+  letter-spacing: 0.2rem;
+  text-decoration: underline;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.illustration-link:hover{
+  color: #862c09;
+}
+
