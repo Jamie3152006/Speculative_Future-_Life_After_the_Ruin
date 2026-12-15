@@ -145,7 +145,6 @@ function Home() {
         {Array.from({ length: 200 }).map((_, i) => {
           const depth = Math.sqrt((i + 0.5) / 200); //0 = top, 1 = floor
           return (
-            <>
               <span
                 key={i}
                 className="bubble"
@@ -156,7 +155,6 @@ function Home() {
                   animationDuration: `${5 + (i % 5)}s`,
                 }}
               />
-            </>
           );
         })}
       </div>

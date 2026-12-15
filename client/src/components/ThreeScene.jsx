@@ -5,8 +5,6 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import "./ThreeScene.css";
 import hotspots from "../data/hotspots";
 
-const debug_hover = true;
-
 export default function ThreeScene({
   modelUrl = "/model/placeholder_model.glb",
 }) {
@@ -32,7 +30,7 @@ export default function ThreeScene({
     mount.appendChild(renderer.domElement);
 
     //Lighting
-    const ambientLight = new THREE.AmbientLight(0xffffff, 1.0);
+    const ambientLight = new THREE.AmbientLight(0xffffff, 3.25);
     scene.add(ambientLight);
 
     const directionalLight = new THREE.DirectionalLight(0xffffff, 2.5);
@@ -132,6 +130,7 @@ export default function ThreeScene({
 
       updateRaycaster(event);
 
+      //popup logic and positioning
       const pinHits = raycaster.intersectObjects(hotspotsMeshes);
       if (pinHits.length > 0) {
         const box = mount.parentElement.getBoundingClientRect();
@@ -146,29 +145,18 @@ export default function ThreeScene({
         });
         return;
       }
-
-      const modelHits = raycaster.intersectObject(model, true);
-      if (modelHits.length > 0) {
-        const p = modelHits[0].point;
-        if (debug_hover) {
-          console.log(
-            `new THREE.Vector3(${p.x.toFixed(3)}, ${p.y.toFixed(3)}, ${p.z.toFixed(3)})`,
-          );
-        }
-      }
       setSelectedSpot(null);
     };
 
+    const handlePointerMove = (event) => {
+      updateRaycaster(event);
+      const hits = raycaster.intersectObjects(hotspotsMeshes);
+      renderer.domElement.style.cursor =
+        hits.length > 0 ? "pointer" : "default";
+    };
     renderer.domElement.addEventListener("pointerdown", handlePointerDown);
     renderer.domElement.addEventListener("pointerup", handlePointerUp);
-    renderer.domElement.addEventListener("pointermove", (event) => {
-      const rect = renderer.domElement.getBoundingClientRect();
-      pointer.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
-      pointer.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
-      raycaster.setFromCamera(pointer, camera);
-      const hits = raycaster.intersectObjects(hotspotsMeshes);
-      renderer.domElement.style.cursor = hits.length > 0 ? 'pointer' : 'default';
-    });
+    renderer.domElement.addEventListener("pointermove", handlePointerMove);
 
     //responsive resizing
     const resize = new ResizeObserver((entries) => {
@@ -190,7 +178,6 @@ export default function ThreeScene({
       animationFrameId = requestAnimationFrame(animate);
       controls.update();
       renderer.render(scene, camera);
-      ambientLight.intensity = 3.25;
     };
     animate();
 
@@ -201,6 +188,7 @@ export default function ThreeScene({
       controls.dispose();
       renderer.domElement.removeEventListener("pointerdown", handlePointerDown);
       renderer.domElement.removeEventListener("pointerup", handlePointerUp);
+      renderer.domElement.removeEventListener("pointermove", handlePointerMove);
 
       scene.traverse((child) => {
         if (child.isMesh) child.geometry.dispose();
@@ -219,7 +207,14 @@ export default function ThreeScene({
       <div className="model-wrapper">
         <div ref={mountRef} className="model" />
         {selectedSpot && (
-          <div className="popup" style = {{left: selectedSpot.x, top: selectedSpot.y, transform: `translate(${selectedSpot.flipX ? "-100%" : "0"}, ${selectedSpot.flipY ? "-100%" : "0"})`}}>
+          <div
+            className="popup"
+            style={{
+              left: selectedSpot.x,
+              top: selectedSpot.y,
+              transform: `translate(${selectedSpot.flipX ? "-100%" : "0"}, ${selectedSpot.flipY ? "-100%" : "0"})`,
+            }}
+          >
             <button className="popup-btn" onClick={() => setSelectedSpot(null)}>
               X
             </button>

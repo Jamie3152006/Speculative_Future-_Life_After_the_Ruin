@@ -28,7 +28,7 @@ function About() {
             biologically change to adapt. Along with our biology, our behavior
             also changes. Taking cue from octopi, the "people" of this world
             adopt many of their same behaviors; still intelligent, but now a lot
-            less social and more independent, it is more female centric, and
+            less social and more independent, it is more female-centric, and
             most importantly, our sexual behavior now poses quite the danger. In
             this world, sexual activity for reproduction is the only sexual
             activity to take place. Once the children are safely delivered, the
@@ -84,7 +84,7 @@ function About() {
             shoddy, as I believe it will more accurately portray the idea that
             the "people" of this world, these fish with legs, would not be
             concerned about having a perfect sculpture, nor would I assume them
-            all to be skilled craftsmen.
+            all to be skilled craftsmen. 
             <img
               src="/drawings/fish_eye.PNG"
               alt="drawing of a fish eye with many bright colors"
